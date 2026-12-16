@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Life on Land — United Nations Sustainable Development Goal 15 Interactive Low-Poly Earth</title>
+  <meta name="description" content="Explore Earth's declining ecosystems, deforestation, desertification, wildlife loss, and ocean stress on an interactive 3D low-poly globe backed by data.europa.eu environmental data and United Nations Sustainable Development Goal 15." />
+
+  <!-- Soft organic fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="./css/styles.css" />
+
+  <!-- Three.js ESM Import Map -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+
+  <!-- Chart.js for data.europa.eu & global environmental charts -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
+</head>
+<body>
+  <!-- Soft Floating Navigation -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#sdg-15" class="brand" aria-label="Life on Land Home">
+        <span class="brand-poly" aria-hidden="true">
+          <svg viewBox="0 0 36 36" width="32" height="32">
+            <polygon points="18,2 33,10 30,27 18,34 6,27 3,10" fill="#9bc577" stroke="#5d7d47" stroke-width="1.5"/>
+            <polygon points="18,2 33,10 18,18" fill="#b7da92"/>
+            <polygon points="18,18 33,10 30,27" fill="#7fa95e"/>
+            <polygon points="18,18 6,27 18,34" fill="#d9b47c"/>
+            <polygon points="3,10 18,2 18,18" fill="#73b4df"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>Life on Land</strong>
+          <small>United Nations Sustainable Development Goal 15 · Ecosystem Atlas</small>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary navigation">
+        <a href="#sdg-15">Goal 15 Intro</a>
+        <a href="#earth-explorer">3D Earth</a>
+        <a href="#crisis-pillars">Key Threats</a>
+        <a href="#data-section">Global Data</a>
+        <a href="#take-action" class="nav-cta">Take Action</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- =========================================================
+         INTRODUCTION — UNITED NATIONS SUSTAINABLE DEVELOPMENT GOAL 15: LIFE ON LAND
+    ========================================================== -->
+    <section id="sdg-15" class="sdg-section sdg-intro-dark">
+      <div class="container">
+        <div class="sdg-intro-hero">
+          <div class="sdg-overview">
+            <div class="sdg-badge-box">
+              <span class="sdg-number">15</span>
+              <div>
+                <strong>LIFE ON LAND</strong>
+                <small>United Nations Sustainable Development Goal</small>
+              </div>
+            </div>
+            <h1>Protecting <span class="highlight-cream">Life on Land</span> in a Changing Climate</h1>
+            <p>
+              Adopted by all United Nations member states in 2015, <strong>Sustainable Development Goal 15 (“Life on Land”)</strong> pledges to protect and restore forests, drylands, soils, and wildlife. With over <strong>$44 trillion</strong> of global Gross Domestic Product relying on nature—and a <strong>$700 billion annual conservation gap</strong>—explore the interactive 3D Earth, live open data, and ways we can help below.
+            </p>
+
+            <div class="sdg-progress-card">
+              <div class="progress-row">
+                <span>Global Terrestrial Protected Areas</span>
+                <strong>17.6% / 30% Target</strong>
+              </div>
+              <div class="progress-bar-track">
+                <div class="progress-bar-fill" style="width: 58.6%;"></div>
+              </div>
+              <small>Goal under the Kunming-Montreal Global Biodiversity Framework (30×30)</small>
+            </div>
+
+            <div class="intro-cta-row">
+              <a href="#earth-explorer" class="intro-cta-btn">Explore the 3D Earth ↓</a>
+              <a href="#data-section" class="intro-secondary-btn">View Live European Union &amp; Global Data</a>
+            </div>
+          </div>
+
+          <figure class="sdg-intro-visual">
+            <img src="./assets/images/sdg15-forest-intro.jpg" alt="Low-poly forest valley with winding blue stream, woodland deer, and birds" />
+            <figcaption>Healthy forests, freshwater rivers, and wildlife habitats sustain life across our planet.</figcaption>
+          </figure>
+        </div>
+
+        <div class="sdg-targets-grid">
+          <div class="target-card">
+            <span class="target-code">Target 15.1</span>
+            <h3>Conserve Ecosystems</h3>
+            <p>Safeguard forests, wetlands, mountains, and freshwater habitats worldwide.</p>
+          </div>
+          <div class="target-card">
+            <span class="target-code">Target 15.2</span>
+            <h3>End Deforestation</h3>
+            <p>Halt primary forest clearing and scale up natural forest restoration.</p>
+          </div>
+          <div class="target-card">
+            <span class="target-code">Target 15.3</span>
+            <h3>Combat Desertification</h3>
+            <p>Restore degraded dryland soils and build resilience against drought.</p>
+          </div>
+          <div class="target-card">
+            <span class="target-code">Target 15.5 &amp; 15.7</span>
+            <h3>Protect Wildlife</h3>
+            <p>Prevent species extinctions and end illegal wildlife trafficking.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Low-poly faceted divider into 3D Earth section -->
+      <div class="poly-divider" aria-hidden="true">
+        <svg viewBox="0 0 1440 90" preserveAspectRatio="none">
+          <polygon points="0,90 0,52 200,20 430,62 670,18 930,58 1190,22 1440,56 1440,90" fill="#f8f4ec"/>
+          <polygon points="200,20 430,62 670,18 460,90" fill="#efe9dc" opacity="0.55"/>
+        </svg>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         HERO & INTERACTIVE 3D LOW-POLY EARTH
+    ========================================================== -->
+    <section id="earth-explorer" class="hero-section">
+      <div class="container">
+        <div class="hero-intro">
+          <div class="pill-badge">
+            <span class="pill-dot"></span>
+            Interactive 3D Low-Poly Atlas
+          </div>
+          <h2>Our Living Planet, <span class="highlight-sage">Fracturing in Real Time</span></h2>
+          <p class="hero-lead">
+            Spin the Earth and tap any continent or ocean to see how climate stress affects habitats and wildlife.
+          </p>
+        </div>
+
+        <div class="globe-workbench">
+          <!-- Left / Main: 3D Low-Poly Earth Canvas -->
+          <div class="globe-stage-card">
+            <div class="globe-toolbar">
+              <div class="filter-pills" role="group" aria-label="Filter globe hotspots">
+                <button type="button" class="filter-btn active" data-filter="all">All Regions (14)</button>
+                <button type="button" class="filter-btn" data-filter="land">Land Biomes (8)</button>
+                <button type="button" class="filter-btn" data-filter="ocean">Oceans (6)</button>
+              </div>
+              <div class="globe-controls">
+                <button type="button" id="toggle-spin-btn" class="icon-btn" title="Pause or resume rotation">
+                  <span id="spin-icon">❚❚</span> <span id="spin-label">Pause Spin</span>
+                </button>
+                <button type="button" id="reset-view-btn" class="icon-btn" title="Reset globe view">
+                  ↺ Reset
+                </button>
+              </div>
+            </div>
+
+            <div id="globe-canvas-wrap" class="globe-canvas-wrap" aria-label="Interactive 3D Low-Poly Earth">
+              <canvas id="earth-canvas"></canvas>
+              <div id="globe-tooltip" class="globe-tooltip hidden" role="status"></div>
+              <div class="globe-hint">
+                <span>Drag to spin</span> · <span>Scroll to zoom</span> · <span>Tap land or ocean to inspect</span>
+              </div>
+            </div>
+
+            <!-- Quick-select chips for effortless browsing -->
+            <div class="quick-region-strip" id="quick-region-strip" aria-label="Quick select regions"></div>
+          </div>
+
+          <!-- Right: Interactive Fact & Wildlife Inspector Panel -->
+          <aside class="inspector-card" id="inspector-card" aria-live="polite">
+            <div class="inspector-top">
+              <span id="inspector-badge" class="region-badge land">Terrestrial Biome</span>
+              <span id="inspector-coords" class="coords-tag">3.4° S, 62.2° W</span>
+            </div>
+
+            <h2 id="inspector-title">Amazon Rainforest</h2>
+            <p id="inspector-country" class="inspector-subtitle">Brazil &amp; Pan-Amazon Basin · Tropical Moist Forest</p>
+
+            <div class="metric-callout" id="inspector-metric-box">
+              <div class="metric-value" id="inspector-metric-value">~17% Lost</div>
+              <div class="metric-label" id="inspector-metric-label">Historic primary canopy cleared since the 1970s</div>
+            </div>
+
+            <div class="inspector-blocks">
+              <div class="fact-block">
+                <h3><span class="block-icon">🌿</span> Biome Fact</h3>
+                <p id="inspector-fact"></p>
+              </div>
+
+              <div class="fact-block crisis">
+                <h3><span class="block-icon">🌡️</span> Ecosystem &amp; Climate Crisis</h3>
+                <p id="inspector-crisis"></p>
+              </div>
+
+              <div class="fact-block wildlife">
+                <h3><span class="block-icon">🦜</span> Impact on Wildlife</h3>
+                <p id="inspector-wildlife"></p>
+              </div>
+            </div>
+
+            <div class="species-tags" id="inspector-species"></div>
+
+            <div class="inspector-footer">
+              <button type="button" id="prev-region-btn" class="step-btn">← Previous</button>
+              <span id="region-counter" class="region-counter">1 / 14</span>
+              <button type="button" id="next-region-btn" class="step-btn">Next →</button>
+            </div>
+          </aside>
+        </div>
+      </div>
+
+      <!-- Low-poly organic hill divider -->
+      <div class="poly-divider" aria-hidden="true">
+        <svg viewBox="0 0 1440 90" preserveAspectRatio="none">
+          <polygon points="0,90 0,55 180,24 360,62 540,18 760,58 980,22 1210,60 1440,28 1440,90" fill="#efe8da"/>
+          <polygon points="0,90 180,24 360,62 220,90" fill="#e6decb" opacity="0.7"/>
+          <polygon points="540,18 760,58 980,22 790,90" fill="#e5dcc8" opacity="0.6"/>
+        </svg>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         CORE PRESSURES ON LIFE ON LAND (4 PILLARS)
+    ========================================================== -->
+    <section id="crisis-pillars" class="pillars-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Why Ecosystems Are Declining</span>
+          <h2>Four Interconnected Pressures</h2>
+          <p>
+            Forests, drylands, soils, and oceans work as one climate engine—when one breaks down, wildlife everywhere feels the impact.
+          </p>
+        </div>
+
+        <div class="pillars-grid">
+          <article class="pillar-card sage">
+            <div class="pillar-media">
+              <img src="./assets/images/threat-deforestation.jpg" alt="Low-poly rainforest canopy beside cleared tree stumps" loading="lazy" />
+            </div>
+            <div class="pillar-body">
+              <h3>Deforestation</h3>
+              <p class="pillar-stat">10.9 million hectares per year</p>
+              <p>
+                Agricultural clearing strips away vital carbon sinks and leaves 80% of land species without shelter.
+              </p>
+            </div>
+          </article>
+
+          <article class="pillar-card sand">
+            <div class="pillar-media">
+              <img src="./assets/images/threat-desertification.jpg" alt="Low-poly dryland dunes and cracked riverbed under warm sun" loading="lazy" />
+            </div>
+            <div class="pillar-body">
+              <h3>Desertification &amp; Drought</h3>
+              <p class="pillar-stat">52% of farmland degraded</p>
+              <p>
+                Severe droughts and topsoil erosion turn fertile drylands into arid ground, straining communities and wildlife.
+              </p>
+            </div>
+          </article>
+
+          <article class="pillar-card clay">
+            <div class="pillar-media">
+              <img src="./assets/images/threat-climate-shift.jpg" alt="Low-poly pine ridge with wildfire embers and thawing mountain snow with fox" loading="lazy" />
+            </div>
+            <div class="pillar-body">
+              <h3>Climate Change &amp; Habitat Shift</h3>
+              <p class="pillar-stat">1,000× natural extinction rate</p>
+              <p>
+                Megafires and rapid warming outpace migration, putting over 44,000 species on the International Union for Conservation of Nature Red List.
+              </p>
+            </div>
+          </article>
+
+          <article class="pillar-card sky">
+            <div class="pillar-media">
+              <img src="./assets/images/threat-wildlife-ocean.jpg" alt="Low-poly coastal cliff and ocean wave with bleached coral and sea turtle" loading="lazy" />
+            </div>
+            <div class="pillar-body">
+              <h3>Wildlife &amp; Ocean Ripple</h3>
+              <p class="pillar-stat">69% wildlife population drop</p>
+              <p>
+                Vertebrate populations have fallen 69% since 1970 while warming oceans bleach reefs and disrupt marine food webs.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         DATA.EUROPA.EU & CHART.JS ENVIRONMENTAL DATA SECTION
+    ========================================================== -->
+    <section id="data-section" class="data-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Open Data &amp; Empirical Monitoring</span>
+          <h2>Environmental Data Around the World</h2>
+          <p>
+            Live metadata fetched from the <a href="https://data.europa.eu" target="_blank" rel="noopener noreferrer">data.europa.eu</a> European Data Portal alongside Eurostat Sustainable Development Goal 15 indicators, Food and Agriculture Organization Global Forest Resources, and International Union for Conservation of Nature biodiversity assessments rendered with Chart.js.
+          </p>
+          <div class="api-status-row">
+            <span id="europa-api-status" class="status-pill loading">
+              <span class="status-dot"></span> Connecting to data.europa.eu Open Data Feed…
+            </span>
+            <span id="eurostat-api-status" class="status-pill loading">
+              <span class="status-dot"></span> Querying Eurostat Sustainable Development Goal 15.42…
+            </span>
+          </div>
+        </div>
+
+        <!-- Chart.js Grid -->
+        <div class="charts-grid">
+          <!-- Chart 1: Eurostat Drought Impact (sdg_15_42) -->
+          <div class="chart-card">
+            <div class="chart-card-head">
+              <div>
+                <span class="chart-source-tag">data.europa.eu · Eurostat Sustainable Development Goal 15.42</span>
+                <h3>Drought Impact Area on European Union Ecosystems</h3>
+              </div>
+              <span class="chart-unit">square km affected</span>
+            </div>
+            <p class="chart-desc">
+              Area of land experiencing severe growing-season vegetation productivity drop from soil moisture deficits. Record 2022 heatwaves impacted over <strong>558,000 square kilometres</strong> across the European Union.
+            </p>
+            <div class="chart-canvas-box">
+              <canvas id="chart-drought"></canvas>
+            </div>
+          </div>
+
+          <!-- Chart 2: Global Forest Change by Region -->
+          <div class="chart-card">
+            <div class="chart-card-head">
+              <div>
+                <span class="chart-source-tag">Food and Agriculture Organization · Global Forest Resources Assessment</span>
+                <h3>Annual Forest Loss vs. Net Change by Region</h3>
+              </div>
+              <span class="chart-unit">Million hectares / year</span>
+            </div>
+            <p class="chart-desc">
+              Comparing gross deforestation against net forest area change (including restoration and afforestation). Tropical regions remain under acute clearing pressure despite global slowdown.
+            </p>
+            <div class="chart-canvas-box">
+              <canvas id="chart-forests"></canvas>
+            </div>
+          </div>
+
+          <!-- Chart 3: Threatened Species by Group -->
+          <div class="chart-card">
+            <div class="chart-card-head">
+              <div>
+                <span class="chart-source-tag">International Union for Conservation of Nature Red List &amp; Living Planet</span>
+                <h3>Share of Assessed Wildlife Threatened</h3>
+              </div>
+              <span class="chart-unit">% of species</span>
+            </div>
+            <p class="chart-desc">
+              Amphibians (41%), sharks &amp; rays (37%), and reef-building corals (33%) lead global extinction vulnerability as freshwater, forest, and marine habitats fragment.
+            </p>
+            <div class="chart-canvas-box">
+              <canvas id="chart-wildlife"></canvas>
+            </div>
+          </div>
+
+          <!-- Chart 4: Drivers of Deforestation & 30x30 Gap -->
+          <div class="chart-card">
+            <div class="chart-card-head">
+              <div>
+                <span class="chart-source-tag">United Nations Food and Agriculture Organization &amp; Global Biodiversity Framework</span>
+                <h3>Drivers of Global Deforestation</h3>
+              </div>
+              <span class="chart-unit">% share of clearing</span>
+            </div>
+            <p class="chart-desc">
+              Agricultural expansion accounts for nearly 90% of global deforestation—led by cropland (~50%) and livestock grazing (~38.5%)—while terrestrial protected areas stand at 17.6% compared to the 30% 2030 goal.
+            </p>
+            <div class="chart-canvas-box">
+              <canvas id="chart-drivers"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live data.europa.eu & Eurostat Dataset Explorer -->
+        <div class="europa-explorer-card">
+          <div class="europa-explorer-head">
+            <div>
+              <span class="chart-source-tag">Live Open Data Feed · data.europa.eu &amp; Eurostat Interfaces</span>
+              <h3>Live Environmental Dataset Explorer</h3>
+              <p>Real-time observations, country comparisons, and multi-year series pulled directly from <strong>data.europa.eu</strong> &amp; Eurostat data interfaces—displayed live inside each card.</p>
+            </div>
+            <form id="europa-search-form" class="europa-search-form">
+              <input type="search" id="europa-search-input" placeholder="Search data.europa.eu (e.g. forest, river, soil)…" aria-label="Search data.europa.eu datasets" />
+              <button type="submit">Fetch Live Data</button>
+            </form>
+          </div>
+
+          <div class="europa-topic-tabs" role="tablist" aria-label="Environmental dataset topics">
+            <button type="button" class="topic-tab active" data-topic="biodiversity">Biodiversity &amp; Ecosystems</button>
+            <button type="button" class="topic-tab" data-topic="forests">Forests &amp; Deforestation</button>
+            <button type="button" class="topic-tab" data-topic="drought">Drought &amp; Soil</button>
+            <button type="button" class="topic-tab" data-topic="oceans">Oceans &amp; Climate</button>
+          </div>
+
+          <div id="europa-datasets-grid" class="europa-datasets-grid">
+            <!-- Populated dynamically with live data tables & sparklines -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Low-poly divider -->
+      <div class="poly-divider flip" aria-hidden="true">
+        <svg viewBox="0 0 1440 90" preserveAspectRatio="none">
+          <polygon points="0,90 0,48 210,16 440,60 690,22 920,64 1190,18 1440,52 1440,90" fill="#efe9dc"/>
+          <polygon points="210,16 440,60 690,22 470,90" fill="#e6decb" opacity="0.65"/>
+        </svg>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         HOW WE CAN CHANGE & HELP
+    ========================================================== -->
+    <section id="take-action" class="action-section">
+      <div class="container">
+        <div class="action-banner">
+          <div class="action-banner-copy">
+            <span class="section-kicker">From Awareness to Stewardship</span>
+            <h2>Ways We Can Change &amp; Help Heal the Planet</h2>
+            <p>
+              Every choice that eases pressure on forests, drylands, and oceans adds up. Small everyday shifts alongside community and policy support help ecosystems recover.
+            </p>
+          </div>
+          <figure class="action-banner-media">
+            <img src="./assets/images/action-restoration.jpg" alt="Low-poly community volunteers planting tree saplings and wildflowers with pollinators" loading="lazy" />
+          </figure>
+        </div>
+
+        <div class="action-columns">
+          <div class="action-group">
+            <div class="action-group-head sage">
+              <span>🌱</span>
+              <h3>In Everyday Life</h3>
+            </div>
+            <ul>
+              <li>
+                <strong>Plant-Rich Meals &amp; Less Waste</strong>
+                <p>Cutting red meat and food waste eases demand for cleared tropical forest land.</p>
+              </li>
+              <li>
+                <strong>Choose Certified Sustainable Goods</strong>
+                <p>Look for Forest Stewardship Council wood/paper and Roundtable on Sustainable Palm Oil labels.</p>
+              </li>
+              <li>
+                <strong>Plant Native Wildflowers</strong>
+                <p>Skip synthetic pesticides and create pollinator-friendly stepping stones at home.</p>
+              </li>
+            </ul>
+          </div>
+
+          <div class="action-group">
+            <div class="action-group-head sand">
+              <span>🤝</span>
+              <h3>In Local Communities</h3>
+            </div>
+            <ul>
+              <li>
+                <strong>Join Rewilding &amp; Cleanups</strong>
+                <p>Support local tree planting, wetland restoration, and river cleanups before runoff reaches oceans.</p>
+              </li>
+              <li>
+                <strong>Contribute to Citizen Science</strong>
+                <p>Log wildlife and pollinator sightings to help scientists track shifting habitats.</p>
+              </li>
+              <li>
+                <strong>Back Clean Energy &amp; Transit</strong>
+                <p>Lowering fossil fuel emissions slows both land droughts and ocean warming.</p>
+              </li>
+            </ul>
+          </div>
+
+          <div class="action-group">
+            <div class="action-group-head sky">
+              <span>🏛️</span>
+              <h3>Systemic &amp; Policy Change</h3>
+            </div>
+            <ul>
+              <li>
+                <strong>Support 30×30 Protection Laws</strong>
+                <p>Back measures like the European Union Nature Restoration Law and deforestation-free supply chains.</p>
+              </li>
+              <li>
+                <strong>Respect Indigenous Land Rights</strong>
+                <p>Indigenous Peoples steward roughly 80% of remaining land biodiversity—protecting their tenure works.</p>
+              </li>
+              <li>
+                <strong>Redirect Conservation Finance</strong>
+                <p>Help close the $700 billion biodiversity finance gap by backing regenerative land use and marine sanctuaries.</p>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>Life on Land · United Nations Sustainable Development Goal 15 Interactive Atlas</strong>
+        <p>Built with Three.js low-poly procedural geometry, Chart.js, and live open environmental data from <a href="https://data.europa.eu" target="_blank" rel="noopener noreferrer">data.europa.eu</a>.</p>
+      </div>
+      <div class="footer-sources">
+        <span>Data References:</span>
+        <a href="https://sdgs.un.org/goals/goal15" target="_blank" rel="noopener noreferrer">United Nations Sustainable Development Goal 15</a> ·
+        <a href="https://data.europa.eu" target="_blank" rel="noopener noreferrer">data.europa.eu</a> ·
+        <a href="https://ec.europa.eu/eurostat" target="_blank" rel="noopener noreferrer">Eurostat</a> ·
+        <a href="https://www.iucnredlist.org" target="_blank" rel="noopener noreferrer">International Union for Conservation of Nature Red List</a> ·
+        <a href="https://www.fao.org/forest-resources-assessment" target="_blank" rel="noopener noreferrer">Food and Agriculture Organization Forest Assessment</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
